@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relay Software Guide 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+            padding: 1%;
+            line-height: 1.5;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+            padding: 12px 1%;
+            border-radius: 8px;
+            margin-bottom: 1%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        
+        .subtitle {
+            font-size: 11px;
+            color: #90caf9;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 1%;
+            margin-bottom: 1%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px 8px;
+            background: #1e2a47;
+            border: none;
+            border-radius: 6px;
+            color: #90caf9;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.4);
+        }
+        
+        .content {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .software-card {
+            background: #1e2a47;
+            border-radius: 10px;
+            padding: 12px 1%;
+            margin-bottom: 1%;
+            border-left: 4px solid #2196f3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .software-card.reydisp { border-left-color: #ff6b6b; }
+        .software-card.pcm600 { border-left-color: #4ecdc4; }
+        .software-card.micom { border-left-color: #ffd93d; }
+        .software-card.enervista { border-left-color: #95e1d3; }
+        
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .badge {
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(33, 150, 243, 0.2);
+            color: #90caf9;
+        }
+        
+        .card-content {
+            font-size: 12px;
+            color: #b0bec5;
+            margin-bottom: 8px;
+        }
+        
+        .skill-list {
+            list-style: none;
+            margin-top: 8px;
+        }
+        
+        .skill-list li {
+            font-size: 11px;
+            padding: 6px 8px;
+            background: rgba(33, 150, 243, 0.1);
+            margin-bottom: 4px;
+            border-radius: 4px;
+            color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .skill-list li:before {
+            content: '▸';
+            color: #64b5f6;
+            font-weight: bold;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1%;
+            margin-top: 1%;
+        }
+        
+        .feature-box {
+            background: linear-gradient(135deg, #263238 0%, #37474f 100%);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+        
+        .feature-text {
+            font-size: 10px;
+            color: #b0bec5;
+            font-weight: 500;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1%;
+            font-size: 11px;
+            background: #1e2a47;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background: #263238;
+            color: #90caf9;
+            padding: 8px 6px;
+            font-weight: 600;
+            border-bottom: 2px solid #1976d2;
+        }
+        
+        .comparison-table td {
+            padding: 8px 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #e0e0e0;
+        }
+        
+        .comparison-table tr:hover {
+            background: rgba(33, 150, 243, 0.1);
+        }
+        
+        .check { color: #4caf50; }
+        .cross { color: #f44336; }
+        
+        .quick-tip {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 3px solid #ff9800;
+            padding: 10px 1%;
+            margin: 1% 0;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #ffcc80;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 12px 1%;
+            margin-top: 1%;
+            font-size: 10px;
+            color: #546e7a;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚡ Relay Protection Software Guide</h1>
+        <div class="subtitle">Professional Configuration Tools 2026</div>
+    </div>
+    
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+        <button class="tab-btn" onclick="showTab('skills')">Skills</button>
+        <button class="tab-btn" onclick="showTab('compare')">Compare</button>
+        <button class="tab-btn" onclick="showTab('tips')">Tips</button>
+    </div>
+    
+    <div id="overview" class="content active">
+        <div class="software-card reydisp">
+            <div class="card-title">
+                REYDISP <span class="badge">Schneider</span>
+            </div>
+            <div class="card-content">
+                Advanced relay configuration tool for Schneider Electric MiCOM Px20, Px30, Px40 series protection relays. Industry-standard for substation automation.
+            </div>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">IEC 61850</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔧</div>
+                    <div class="feature-text">Settings</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-text">Monitoring</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="software-card pcm600">
+            <div class="card-title">
+                PCM600 <span class="badge">ABB</span>
+            </div>
+            <div class="card-content">
+                Complete protection and control management software for ABB relays. Supports REF/RET/RED series with comprehensive IED lifecycle management.
+            </div>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🌐</div>
+                    <div class="feature-text">Network</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💾</div>
+                    <div class="feature-text">Database</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-text">Security</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="software-card micom">
+            <div class="card-title">
+                MICOM S1 / Easergy Studio <span class="badge">Schneider</span>
+            </div>
+            <div class="card-content">
+                Next-gen unified engineering platform for Schneider's digital protection relays. Modern interface with enhanced workflow automation.
+            </div>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">⚙️</div>
+                    <div class="feature-text">Automation</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-text">Modern UI</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-text">Migration</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="software-card enervista">
+            <div class="card-title">
+                ENERVISTA <span class="badge">GE Grid</span>
+            </div>
+            <div class="card-content">
+                Comprehensive suite for GE Grid Solutions (Alstom) relays. Includes Setup, Launchpad, Viewpoint for complete relay management ecosystem.
+            </div>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-text">Suite</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">Precision</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">Analysis</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="skills" class="content">
+        <div class="software-card">
+            <div class="card-title">📚 Core Fundamentals (Beginners)</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #64b5f6; margin-bottom: 6px;">Relay Types & Functions</div>
+                <ul class="skill-list">
+                    <li>Overcurrent (50/51) - Instantaneous and time-delayed protection</li>
+                    <li>Distance (21) - Impedance-based line protection</li>
+                    <li>Differential (87) - Transformer, generator, busbar protection</li>
+                    <li>Directional (67) - Power flow direction sensing</li>
+                    <li>Under/Over voltage (27/59) and frequency (81) protection</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #64b5f6; margin-bottom: 6px;">ANSI Device Codes (Essential)</div>
+                <ul class="skill-list">
+                    <li>21 - Distance protection | 27 - Undervoltage</li>
+                    <li>50 - Instantaneous overcurrent | 51 - Time overcurrent</li>
+                    <li>59 - Overvoltage | 67 - Directional overcurrent</li>
+                    <li>79 - Auto-reclose | 81 - Frequency protection</li>
+                    <li>87 - Differential | 25 - Synchronism check</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #64b5f6; margin-bottom: 6px;">Electrical Concepts</div>
+                <ul class="skill-list">
+                    <li>CT/PT ratios and primary to secondary conversion</li>
+                    <li>Three-phase systems (line-line vs line-neutral voltage)</li>
+                    <li>Fault current calculations and symmetrical components</li>
+                    <li>Time-current curves (IEC/IEEE standards)</li>
+                    <li>Grounding systems (solidly grounded, resistance, isolated)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #64b5f6; margin-bottom: 6px;">Protection Coordination</div>
+                <ul class="skill-list">
+                    <li>Selectivity between upstream and downstream devices</li>
+                    <li>Coordination time intervals (CTI) - typically 0.3-0.4s</li>
+                    <li>Backup protection philosophy</li>
+                    <li>Zone protection concepts and overlap</li>
+                    <li>Relay settings vs protection study requirements</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">💻 Software Basics (Getting Started)</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #90caf9; margin-bottom: 6px;">Interface Navigation</div>
+                <ul class="skill-list">
+                    <li>Understanding workspace layout and toolbar functions</li>
+                    <li>Menu navigation and context menus</li>
+                    <li>Viewing device tree and parameter groups</li>
+                    <li>Using help files and tooltips effectively</li>
+                    <li>Customizing views and panels for workflow</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #90caf9; margin-bottom: 6px;">Creating Device Projects</div>
+                <ul class="skill-list">
+                    <li>Starting new project and selecting relay model</li>
+                    <li>Importing existing configurations from relay</li>
+                    <li>Setting project properties and metadata</li>
+                    <li>Managing multiple devices in one project</li>
+                    <li>Project folder structure and file organization</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #90caf9; margin-bottom: 6px;">Relay Communication</div>
+                <ul class="skill-list">
+                    <li>Connecting via RS232 serial cable (COM port setup)</li>
+                    <li>Ethernet connection (IP address configuration)</li>
+                    <li>Reading settings from relay to software</li>
+                    <li>Writing/uploading settings to relay</li>
+                    <li>Troubleshooting connection failures</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #90caf9; margin-bottom: 6px;">Configuration Management</div>
+                <ul class="skill-list">
+                    <li>Saving configurations locally (.xml, .bin, .cfg formats)</li>
+                    <li>Creating backup copies before changes</li>
+                    <li>Comparing configuration versions</li>
+                    <li>Checking firmware version compatibility</li>
+                    <li>Password management and access levels</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">⚙️ Configuration Skills</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffb74d; margin-bottom: 6px;">Protection Settings</div>
+                <ul class="skill-list">
+                    <li>Setting pickup values (current/voltage thresholds)</li>
+                    <li>Configuring time delays and curves (IDMT, definite time)</li>
+                    <li>Enabling/disabling protection functions</li>
+                    <li>Setting operational modes (enabled, disabled, test)</li>
+                    <li>Understanding setting groups and active group selection</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffb74d; margin-bottom: 6px;">I/O Configuration</div>
+                <ul class="skill-list">
+                    <li>Mapping digital inputs to protection functions</li>
+                    <li>Configuring output relays (trip, alarm, auxiliary)</li>
+                    <li>LED indication setup and labeling</li>
+                    <li>Contact debounce timing</li>
+                    <li>Input/output testing and verification</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffb74d; margin-bottom: 6px;">Communication Setup</div>
+                <ul class="skill-list">
+                    <li>Setting IP address, subnet mask, gateway</li>
+                    <li>Selecting protocol (Modbus, DNP3, IEC 61850)</li>
+                    <li>Configuring baud rate for serial communication</li>
+                    <li>Setting device address/node ID</li>
+                    <li>Enabling remote access and SCADA integration</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffb74d; margin-bottom: 6px;">Logic Programming</div>
+                <ul class="skill-list">
+                    <li>Creating simple AND/OR logic equations</li>
+                    <li>Using virtual inputs/outputs and flags</li>
+                    <li>Timer functions (pickup, dropout delays)</li>
+                    <li>Basic interlocking schemes</li>
+                    <li>Testing logic with simulation mode</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🔧 Practical Operations</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #81c784; margin-bottom: 6px;">Physical Connection</div>
+                <ul class="skill-list">
+                    <li>Locating relay communication port (front/rear panel)</li>
+                    <li>Using correct cable (DB9, RJ45, USB adapter)</li>
+                    <li>Verifying COM port number in Device Manager</li>
+                    <li>Testing network connectivity (ping relay IP)</li>
+                    <li>Understanding relay communication indicators (LEDs)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #81c784; margin-bottom: 6px;">Event & Fault Analysis</div>
+                <ul class="skill-list">
+                    <li>Reading event log from relay memory</li>
+                    <li>Extracting fault/disturbance records</li>
+                    <li>Downloading COMTRADE files for analysis</li>
+                    <li>Understanding event timestamps and sequence</li>
+                    <li>Clearing event buffers after analysis</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #81c784; margin-bottom: 6px;">Testing & Verification</div>
+                <ul class="skill-list">
+                    <li>Using relay test mode (settings without live operation)</li>
+                    <li>Verifying pickup values with relay test set</li>
+                    <li>Monitoring real-time values (currents, voltages)</li>
+                    <li>Testing trip circuits and auxiliary contacts</li>
+                    <li>Performing LED lamp tests</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #81c784; margin-bottom: 6px;">Troubleshooting</div>
+                <ul class="skill-list">
+                    <li>Diagnosing "No Communication" errors</li>
+                    <li>Resolving parameter out-of-range warnings</li>
+                    <li>Fixing firmware version mismatches</li>
+                    <li>Handling password lock situations</li>
+                    <li>Interpreting relay self-diagnostic alarms</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">📄 Documentation</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ba68c8; margin-bottom: 6px;">Settings Reports</div>
+                <ul class="skill-list">
+                    <li>Generating comprehensive settings reports (PDF/Excel)</li>
+                    <li>Creating parameter comparison reports</li>
+                    <li>Documenting custom logic and special functions</li>
+                    <li>Exporting settings summary tables</li>
+                    <li>Including relay nameplate and version info</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ba68c8; margin-bottom: 6px;">Technical References</div>
+                <ul class="skill-list">
+                    <li>Reading relay model numbers and firmware codes</li>
+                    <li>Understanding relay technical manuals structure</li>
+                    <li>Interpreting single-line diagrams (SLD)</li>
+                    <li>Following wiring diagrams and connection schematics</li>
+                    <li>Using vendor online documentation and support portals</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ba68c8; margin-bottom: 6px;">Record Keeping</div>
+                <ul class="skill-list">
+                    <li>Maintaining configuration version history</li>
+                    <li>Logging commissioning test results</li>
+                    <li>Documenting field changes and modifications</li>
+                    <li>Creating as-built documentation packages</li>
+                    <li>Archiving firmware and software versions used</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">⚠️ Safety & Best Practices</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ef5350; margin-bottom: 6px;">Safety Protocols</div>
+                <ul class="skill-list">
+                    <li>NEVER change settings on energized equipment without authorization</li>
+                    <li>Follow lockout/tagout (LOTO) procedures strictly</li>
+                    <li>Verify isolation before accessing relay terminals</li>
+                    <li>Use proper PPE when working in switchgear</li>
+                    <li>Maintain minimum approach distances (MAD)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ef5350; margin-bottom: 6px;">Configuration Safety</div>
+                <ul class="skill-list">
+                    <li>Always verify settings against protection studies</li>
+                    <li>Double-check CT/PT ratios before uploading</li>
+                    <li>Test settings offline before live deployment</li>
+                    <li>Use setting groups for temporary configurations</li>
+                    <li>Maintain offline backup before making changes</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ef5350; margin-bottom: 6px;">Work Practices</div>
+                <ul class="skill-list">
+                    <li>Get proper approvals and work permits</li>
+                    <li>Coordinate with operations before relay work</li>
+                    <li>Notify SCADA/control room of communication changes</li>
+                    <li>Document all changes in logbook immediately</li>
+                    <li>Perform post-change verification testing</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ef5350; margin-bottom: 6px;">Common Mistakes to Avoid</div>
+                <ul class="skill-list">
+                    <li>Uploading settings to wrong relay or panel</li>
+                    <li>Forgetting to re-enable disabled protection functions</li>
+                    <li>Not checking active setting group after upload</li>
+                    <li>Overlooking firmware compatibility requirements</li>
+                    <li>Assuming default passwords are still in effect</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🎯 Essential Skills by Platform</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff6b6b; margin-bottom: 6px;">REYDISP</div>
+                <ul class="skill-list">
+                    <li>Protection function parameterization (ANSI codes)</li>
+                    <li>Communication protocol setup (IEC 61850, Modbus, DNP3)</li>
+                    <li>Logic equation programming and custom schemes</li>
+                    <li>Disturbance record analysis and event logging</li>
+                    <li>Firmware upgrade and device commissioning</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4ecdc4; margin-bottom: 6px;">PCM600</div>
+                <ul class="skill-list">
+                    <li>IED configuration using Application Configuration tool</li>
+                    <li>GOOSE and SV (Sampled Values) configuration</li>
+                    <li>Signal matrix and interlocking logic design</li>
+                    <li>IEC 61850 SCL file import/export and SCD management</li>
+                    <li>Multi-vendor substation integration and testing</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffd93d; margin-bottom: 6px;">MICOM S1 / Easergy Studio</div>
+                <ul class="skill-list">
+                    <li>Unified project management across device families</li>
+                    <li>Template creation and standardized configuration</li>
+                    <li>Cybersecurity features and certificate management</li>
+                    <li>Version control and configuration comparison</li>
+                    <li>Migration from legacy REYDISP databases</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #95e1d3; margin-bottom: 6px;">ENERVISTA</div>
+                <ul class="skill-list">
+                    <li>Setup tool for relay parameter configuration</li>
+                    <li>Viewpoint for real-time monitoring and control</li>
+                    <li>Event/fault record retrieval and COMTRADE analysis</li>
+                    <li>UR series and multilin relay programming</li>
+                    <li>Report generation and documentation</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="quick-tip">
+            <strong>💡 Pro Tip:</strong> Mastering one platform deeply is more valuable than surface knowledge of all. Start with your company's primary vendor, then expand.
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🚀 Advanced Protection Schemes</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff6b6b; margin-bottom: 6px;">Adaptive & Special Protection</div>
+                <ul class="skill-list">
+                    <li>Adaptive protection for load encroachment scenarios</li>
+                    <li>Stub bus protection coordination with breaker failure</li>
+                    <li>Breaker failure protection (50BF) - local and remote</li>
+                    <li>Power swing blocking and out-of-step tripping</li>
+                    <li>Loss of excitation (40) and pole slip protection</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff6b6b; margin-bottom: 6px;">Synchrophasor & PMU</div>
+                <ul class="skill-list">
+                    <li>Configuring PMU functionality in relays (IEEE C37.118)</li>
+                    <li>Time synchronization via GPS/IRIG-B/PTP</li>
+                    <li>Phasor data streaming and PDC integration</li>
+                    <li>Wide-area protection schemes</li>
+                    <li>Angle difference and oscillation detection</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff6b6b; margin-bottom: 6px;">Arc Flash & Safety</div>
+                <ul class="skill-list">
+                    <li>Arc flash reduction maintenance switch (ARMS)</li>
+                    <li>Light and pressure detection integration</li>
+                    <li>Zone selective interlocking (ZSI) schemes</li>
+                    <li>High-speed bus differential for arc mitigation</li>
+                    <li>Active arc flash limiting algorithms</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff6b6b; margin-bottom: 6px;">Complex Logic & Automation</div>
+                <ul class="skill-list">
+                    <li>Multi-condition interlocking schemes</li>
+                    <li>Sequential control and state machines</li>
+                    <li>Load shedding and restoration automation</li>
+                    <li>Islanding detection and microgrid control</li>
+                    <li>Voltage and VAR control (VVC) integration</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🌐 IEC 61850 Mastery</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4ecdc4; margin-bottom: 6px;">GOOSE Messaging</div>
+                <ul class="skill-list">
+                    <li>Publishing and subscribing GOOSE messages</li>
+                    <li>Configuring dataset and control blocks (GoCB)</li>
+                    <li>VLAN and priority tagging for GOOSE traffic</li>
+                    <li>Troubleshooting GOOSE communication failures</li>
+                    <li>Testing GOOSE with network simulators</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4ecdc4; margin-bottom: 6px;">Sampled Values (SV)</div>
+                <ul class="skill-list">
+                    <li>Process bus implementation with merging units</li>
+                    <li>IEC 61850-9-2 LE configuration</li>
+                    <li>Sampled value control blocks (SVCB) setup</li>
+                    <li>Synchronization requirements for SV systems</li>
+                    <li>Digital substation architecture planning</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4ecdc4; margin-bottom: 6px;">SCL File Engineering</div>
+                <ul class="skill-list">
+                    <li>Creating and editing ICD (IED Capability Description)</li>
+                    <li>System configuration with SCD files</li>
+                    <li>CID (Configured IED Description) import/export</li>
+                    <li>Using SCL management tools (IET600, SCC, etc.)</li>
+                    <li>Version control and change management for SCL files</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4ecdc4; margin-bottom: 6px;">Logical Nodes & Data Objects</div>
+                <ul class="skill-list">
+                    <li>Understanding LN structure (XCBR, CSWI, PDIS, etc.)</li>
+                    <li>Data object attributes (ST, MX, CO, SP)</li>
+                    <li>Mapping physical signals to logical nodes</li>
+                    <li>Custom logical node creation (vendor extensions)</li>
+                    <li>Horizontal and vertical communication patterns</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #4ecdc4; margin-bottom: 6px;">Testing & Commissioning</div>
+                <ul class="skill-list">
+                    <li>IEC 61850 conformance testing procedures</li>
+                    <li>Network traffic analysis (Wireshark for GOOSE/MMS)</li>
+                    <li>Timing verification and GOOSE retransmission</li>
+                    <li>Multi-vendor interoperability testing</li>
+                    <li>Performance benchmarking and latency measurement</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🔄 Automation & Integration</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffd93d; margin-bottom: 6px;">PLC-Style Programming</div>
+                <ul class="skill-list">
+                    <li>Advanced logic editor and function blocks</li>
+                    <li>Creating reusable logic templates and macros</li>
+                    <li>Timer, counter, and latch functions</li>
+                    <li>Conditional execution and state machines</li>
+                    <li>Debugging and simulation of complex logic</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffd93d; margin-bottom: 6px;">Multi-Vendor Integration</div>
+                <ul class="skill-list">
+                    <li>Interoperability between ABB, Schneider, Siemens, GE</li>
+                    <li>Common data format exchange (XML, CSV, SCL)</li>
+                    <li>Gateway configuration for protocol translation</li>
+                    <li>Unified HMI and SCADA integration</li>
+                    <li>Handling vendor-specific extensions</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffd93d; margin-bottom: 6px;">Protocol & Communication</div>
+                <ul class="skill-list">
+                    <li>Protocol converters (Modbus to DNP3, IEC 104)</li>
+                    <li>OPC UA/DA server configuration</li>
+                    <li>Custom SCADA point mapping and tagging</li>
+                    <li>Redundant communication path setup</li>
+                    <li>Network switch configuration for IEDs</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffd93d; margin-bottom: 6px;">Scripting & Bulk Operations</div>
+                <ul class="skill-list">
+                    <li>API scripting (Python, PowerShell) for automation</li>
+                    <li>Bulk configuration updates across multiple IEDs</li>
+                    <li>Automated report generation and data extraction</li>
+                    <li>Database integration for asset management</li>
+                    <li>Custom tools for repetitive engineering tasks</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🔐 Cybersecurity</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #95e1d3; margin-bottom: 6px;">Access Control</div>
+                <ul class="skill-list">
+                    <li>Role-based access control (RBAC) configuration</li>
+                    <li>User permission levels and privilege management</li>
+                    <li>Password policies and expiration settings</li>
+                    <li>Multi-factor authentication (MFA) where available</li>
+                    <li>Session timeout and lockout mechanisms</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #95e1d3; margin-bottom: 6px;">Certificates & Encryption</div>
+                <ul class="skill-list">
+                    <li>PKI (Public Key Infrastructure) implementation</li>
+                    <li>X.509 certificate generation and installation</li>
+                    <li>TLS/SSL configuration for secure communication</li>
+                    <li>Certificate renewal and expiration monitoring</li>
+                    <li>Root CA and certificate chain validation</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #95e1d3; margin-bottom: 6px;">Secure Protocols</div>
+                <ul class="skill-list">
+                    <li>SSH instead of Telnet for remote access</li>
+                    <li>HTTPS for web interfaces (disable HTTP)</li>
+                    <li>Secure DNP3 (DNP3-SA) and encrypted Modbus</li>
+                    <li>IPsec VPN for remote engineering access</li>
+                    <li>Disabling unused protocols and services</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #95e1d3; margin-bottom: 6px;">Network Hardening</div>
+                <ul class="skill-list">
+                    <li>Network segmentation (IT/OT separation, DMZ)</li>
+                    <li>VLAN configuration for critical traffic isolation</li>
+                    <li>Firewall rules and whitelist management</li>
+                    <li>Intrusion detection system (IDS) integration</li>
+                    <li>Physical port security and MAC filtering</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #95e1d3; margin-bottom: 6px;">Compliance & Auditing</div>
+                <ul class="skill-list">
+                    <li>NERC CIP compliance requirements (CIP-005 to CIP-011)</li>
+                    <li>IEC 62351 security standards for power systems</li>
+                    <li>Audit log configuration and SIEM integration</li>
+                    <li>Security patch management procedures</li>
+                    <li>Regular vulnerability assessments and penetration testing</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">📊 Advanced Analysis</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff9800; margin-bottom: 6px;">Oscillography & Waveforms</div>
+                <ul class="skill-list">
+                    <li>COMTRADE file analysis and interpretation</li>
+                    <li>Pre-fault, fault, and post-fault waveform evaluation</li>
+                    <li>Harmonic analysis and THD calculation</li>
+                    <li>Transient overvoltage and inrush detection</li>
+                    <li>Using oscillography tools (DIgSILENT, OMICRON, etc.)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff9800; margin-bottom: 6px;">Sequence of Events (SOE)</div>
+                <ul class="skill-list">
+                    <li>Time-stamping accuracy and GPS synchronization</li>
+                    <li>Correlating events across multiple IEDs</li>
+                    <li>Trip sequence and breaker operation timing</li>
+                    <li>Identifying mis-coordination and race conditions</li>
+                    <li>Creating timeline diagrams for investigations</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff9800; margin-bottom: 6px;">Power Quality Monitoring</div>
+                <ul class="skill-list">
+                    <li>Voltage sag/swell detection and classification</li>
+                    <li>Flicker measurement (Pst, Plt) per IEC 61000-4-15</li>
+                    <li>Unbalance monitoring and negative sequence</li>
+                    <li>Power factor and reactive power trending</li>
+                    <li>Generating PQ reports compliant with standards</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff9800; margin-bottom: 6px;">Statistical Reporting</div>
+                <ul class="skill-list">
+                    <li>Energy metering and demand calculations</li>
+                    <li>Load profiling and peak demand analysis</li>
+                    <li>Availability and reliability indices (SAIDI, SAIFI)</li>
+                    <li>Fault statistics and trend analysis</li>
+                    <li>Custom dashboards and KPI visualization</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ff9800; margin-bottom: 6px;">Root Cause Analysis</div>
+                <ul class="skill-list">
+                    <li>Systematic fault investigation methodology</li>
+                    <li>Correlating protection events with system disturbances</li>
+                    <li>Identifying equipment malfunction vs system fault</li>
+                    <li>Using fault locators and distance-to-fault calculations</li>
+                    <li>Documentation and lessons learned reporting</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">📖 Step-by-Step Tutorials</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #42a5f5; margin-bottom: 6px;">Tutorial 1: Your First Relay Configuration</div>
+                <ul class="skill-list">
+                    <li>Step 1: Launch software and create new project</li>
+                    <li>Step 2: Select relay model from device library</li>
+                    <li>Step 3: Connect to relay (serial or Ethernet)</li>
+                    <li>Step 4: Read existing settings from relay</li>
+                    <li>Step 5: Modify protection parameters (e.g., 50/51)</li>
+                    <li>Step 6: Verify changes and write to relay</li>
+                    <li>Step 7: Generate and save settings report</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #42a5f5; margin-bottom: 6px;">Tutorial 2: Overcurrent Protection Setup (51/50)</div>
+                <ul class="skill-list">
+                    <li>Navigate to protection settings menu</li>
+                    <li>Set CT primary/secondary ratios (e.g., 400/1A)</li>
+                    <li>Configure 51 pickup: 1.2x rated current (480A primary)</li>
+                    <li>Select time-current curve (IEC SI, IEEE VI, etc.)</li>
+                    <li>Set time dial/multiplier for coordination</li>
+                    <li>Configure 50 instantaneous: 8-10x pickup value</li>
+                    <li>Enable functions and verify active setting group</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #42a5f5; margin-bottom: 6px;">Tutorial 3: Communication Setup</div>
+                <ul class="skill-list">
+                    <li>Access communication configuration menu</li>
+                    <li>Ethernet: Set IP (e.g., 192.168.1.100), subnet, gateway</li>
+                    <li>Serial: Select protocol (Modbus RTU), baud (9600-115200)</li>
+                    <li>Set device address/slave ID (1-247)</li>
+                    <li>Enable protocol and test connectivity (ping/poll)</li>
+                    <li>Configure SCADA polling rate and timeout</li>
+                    <li>Save settings and verify LED indicators</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #42a5f5; margin-bottom: 6px;">Tutorial 4: Creating Trip Logic</div>
+                <ul class="skill-list">
+                    <li>Open logic editor or programmable scheme logic</li>
+                    <li>Select virtual output for trip command</li>
+                    <li>Create logic: (51 Trip OR 50 Trip) AND NOT Block</li>
+                    <li>Add timer for trip seal-in (50-200ms)</li>
+                    <li>Map virtual output to physical relay contact</li>
+                    <li>Test logic in simulation mode</li>
+                    <li>Document logic with comments and save</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #42a5f5; margin-bottom: 6px;">Tutorial 5: COMTRADE Analysis</div>
+                <ul class="skill-list">
+                    <li>Download fault record from relay to PC</li>
+                    <li>Open COMTRADE file in analysis software</li>
+                    <li>Identify trigger point and fault inception time</li>
+                    <li>Measure fault current magnitude and duration</li>
+                    <li>Verify relay pickup and trip timing</li>
+                    <li>Check CT saturation or waveform distortion</li>
+                    <li>Export analysis report with annotated waveforms</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #42a5f5; margin-bottom: 6px;">Tutorial 6: Firmware Upgrade</div>
+                <ul class="skill-list">
+                    <li>Backup current settings to file</li>
+                    <li>Download correct firmware from vendor portal</li>
+                    <li>Verify firmware compatibility with hardware version</li>
+                    <li>Connect to relay and access firmware update menu</li>
+                    <li>Select firmware file and start upload process</li>
+                    <li>Wait for completion (do NOT interrupt power)</li>
+                    <li>Verify new version and restore settings if needed</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🔬 Lab Exercises</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 1: Overcurrent Relay Testing (51/50)</div>
+                <ul class="skill-list">
+                    <li>Equipment: Relay, test set (CMC, Manta, Omicron)</li>
+                    <li>Configure 51 pickup at 1.5A, SI curve, TD=0.5</li>
+                    <li>Inject 2.0A and measure trip time (verify curve)</li>
+                    <li>Test 50 instantaneous at 10A, verify <50ms trip</li>
+                    <li>Perform pickup accuracy test (±5% tolerance)</li>
+                    <li>Document results vs calculated values</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 2: Distance Relay Zones (21)</div>
+                <ul class="skill-list">
+                    <li>Calculate zone reaches (Z1=80%, Z2=120%, Z3=remote)</li>
+                    <li>Set impedance values (R+jX) for each zone</li>
+                    <li>Configure zone timers (Z1=0ms, Z2=300ms, Z3=1s)</li>
+                    <li>Test with fault simulator at 50%, 100%, 150% reach</li>
+                    <li>Verify directional element (forward/reverse)</li>
+                    <li>Plot R-X diagram and test results</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 3: Differential Protection (87T)</div>
+                <ul class="skill-list">
+                    <li>Configure transformer differential (87T) parameters</li>
+                    <li>Set CT ratios for primary and secondary sides</li>
+                    <li>Input transformer MVA, voltage, connection (Dyn11)</li>
+                    <li>Set slope characteristics (25% slope 1, 50% slope 2)</li>
+                    <li>Test internal fault (differential current injection)</li>
+                    <li>Test through-fault stability with high current</li>
+                    <li>Verify harmonic restraint for inrush conditions</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 4: Logic Programming Test</div>
+                <ul class="skill-list">
+                    <li>Create logic: Trip = (51 OR 50) AND BKR_52a AND NOT Block</li>
+                    <li>Add 200ms seal-in timer after trip initiation</li>
+                    <li>Map to output relay and LED indicator</li>
+                    <li>Simulate digital inputs using test software</li>
+                    <li>Verify logic truth table with all combinations</li>
+                    <li>Test edge cases and race conditions</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 5: Communication Protocol Testing</div>
+                <ul class="skill-list">
+                    <li>Setup: PC ↔ Relay via Modbus TCP/IP</li>
+                    <li>Configure relay IP and Modbus registers</li>
+                    <li>Use test tool (ModScan, QModMaster) to poll data</li>
+                    <li>Read real-time values (voltage, current, frequency)</li>
+                    <li>Write command (close/open breaker via register)</li>
+                    <li>Monitor traffic with Wireshark, verify packets</li>
+                    <li>Test timeout and retry mechanism</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 6: COMTRADE Fault Analysis</div>
+                <ul class="skill-calls">
+                    <li>Scenario: 3-phase fault at 85% of line length</li>
+                    <li>Load sample COMTRADE file (provided or captured)</li>
+                    <li>Identify fault type (AG, BC, ABC, etc.)</li>
+                    <li>Measure fault current peak and RMS values</li>
+                    <li>Calculate fault location using distance relay data</li>
+                    <li>Verify protection operation time</li>
+                    <li>Compare with protection study coordination curves</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🏭 Real-World Scenarios</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #7cb342; margin-bottom: 6px;">Scenario 1: Emergency Troubleshooting</div>
+                <ul class="skill-list">
+                    <li><strong>Problem:</strong> Relay shows "Communication Lost" alarm</li>
+                    <li>Check physical connections (cable, port, LED status)</li>
+                    <li>Verify IP address and network settings (ping test)</li>
+                    <li>Review firewall rules and VLAN configuration</li>
+                    <li>Check software version compatibility</li>
+                    <li>Test with direct laptop connection (bypass network)</li>
+                    <li><strong>Resolution:</strong> Restore communication within 30 min</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #7cb342; margin-bottom: 6px;">Scenario 2: Commissioning New Feeder</div>
+                <ul class="skill-list">
+                    <li><strong>Task:</strong> Commission 11kV feeder protection relay</li>
+                    <li>Review single-line diagram and protection study</li>
+                    <li>Configure settings per approved study (51/50N/79)</li>
+                    <li>Perform primary/secondary injection tests</li>
+                    <li>Verify CT polarity and phase rotation</li>
+                    <li>Test communication to SCADA system</li>
+                    <li>Complete commissioning checklist and handover docs</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #7cb342; margin-bottom: 6px;">Scenario 3: Fault Investigation</div>
+                <ul class="skill-list">
+                    <li><strong>Incident:</strong> Unexpected transformer trip at 2:15 AM</li>
+                    <li>Download event records and fault oscillography</li>
+                    <li>Review sequence of events timeline</li>
+                    <li>Analyze COMTRADE - identify fault type and location</li>
+                    <li>Check if backup protection operated correctly</li>
+                    <li>Correlate with weather data and maintenance logs</li>
+                    <li>Prepare detailed investigation report with recommendations</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #7cb342; margin-bottom: 6px;">Scenario 4: Settings Modification Under Pressure</div>
+                <ul class="skill-list">
+                    <li><strong>Urgent:</strong> Reduce fault clearing time due to arc flash study</li>
+                    <li>Obtain formal change authorization and outage</li>
+                    <li>Backup existing settings with timestamp</li>
+                    <li>Modify instantaneous overcurrent from 10x to 8x</li>
+                    <li>Verify coordination with upstream/downstream devices</li>
+                    <li>Upload and test settings with breaker racked out</li>
+                    <li>Document changes and update protection database</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #7cb342; margin-bottom: 6px;">Scenario 5: Multi-Vendor Integration Project</div>
+                <ul class="skill-list">
+                    <li><strong>Project:</strong> Integrate new ABB relay with existing Schneider system</li>
+                    <li>Export ICD file from ABB relay (IEC 61850)</li>
+                    <li>Import into system configuration tool (PCM600/Easergy)</li>
+                    <li>Map GOOSE messages between vendors</li>
+                    <li>Configure network switches with proper VLANs</li>
+                    <li>Test interoperability and failover scenarios</li>
+                    <li>Update system documentation with as-built configs</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #7cb342; margin-bottom: 6px;">Scenario 6: Cybersecurity Audit Response</div>
+                <ul class="skill-list">
+                    <li><strong>Audit Finding:</strong> Default passwords still active on 12 relays</li>
+                    <li>Create compliant password policy document</li>
+                    <li>Schedule outage windows for password changes</li>
+                    <li>Change passwords on all affected devices systematically</li>
+                    <li>Update password vault and access logs</li>
+                    <li>Enable audit logging for all configuration changes</li>
+                    <li>Provide evidence of remediation within 30 days</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🧪 Lab Exercises</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 1: Overcurrent Protection (51/50)</div>
+                <ul class="skill-list">
+                    <li>Objective: Configure and test phase/ground overcurrent</li>
+                    <li>Given: 13.8kV feeder, 600/5A CT, fault current 4000A</li>
+                    <li>Task: Set 51 pickup at 120%, IEC SI curve, TD=0.1s</li>
+                    <li>Task: Set 50 instantaneous at 3000A primary</li>
+                    <li>Test: Inject 150%, 200%, 500% using relay test set</li>
+                    <li>Verify: Trip times match coordination study</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 2: Distance Relay Zones</div>
+                <ul class="skill-list">
+                    <li>Objective: Configure 3-zone distance protection (21)</li>
+                    <li>Given: 50km line, Z1=0.4Ω/km, CT 800/1A, VT 110kV/110V</li>
+                    <li>Task: Zone 1 = 80% reach (40km), instant trip</li>
+                    <li>Task: Zone 2 = 120% reach (60km), 0.3s delay</li>
+                    <li>Task: Zone 3 = 200% reach (100km), 1.0s delay</li>
+                    <li>Test: Simulate faults at 20km, 45km, 70km</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 3: Logic Programming with Timers</div>
+                <ul class="skill-list">
+                    <li>Objective: Create breaker failure protection scheme</li>
+                    <li>Task: Trip command initiated → start 150ms timer</li>
+                    <li>Task: If breaker auxiliary contact still closed after timer</li>
+                    <li>Task: Activate breaker failure alarm + upstream trip</li>
+                    <li>Task: Add reset logic when breaker opens</li>
+                    <li>Test: Simulate failure and verify backup trip</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 4: Relay Test Set Operations</div>
+                <ul class="skill-list">
+                    <li>Connect test set to relay current/voltage inputs</li>
+                    <li>Perform pickup test: slowly ramp current until trip</li>
+                    <li>Perform timing test: inject fault current, measure time</li>
+                    <li>Test directional element with phase angle shifts</li>
+                    <li>Verify I/O by applying digital inputs, monitoring outputs</li>
+                    <li>Document all test results in commissioning form</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #26c6da; margin-bottom: 6px;">Exercise 5: COMTRADE File Analysis</div>
+                <ul class="skill-list">
+                    <li>Open provided COMTRADE file (3-phase fault)</li>
+                    <li>Identify fault type: phase-to-phase or 3-phase</li>
+                    <li>Measure pre-fault and fault current magnitudes</li>
+                    <li>Calculate fault inception to trip time</li>
+                    <li>Check for CT saturation or DC offset</li>
+                    <li>Compare actual vs expected relay response</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🌍 Real-World Scenarios</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #66bb6a; margin-bottom: 6px;">Scenario 1: Emergency Fault Investigation</div>
+                <ul class="skill-list">
+                    <li>Situation: Feeder tripped at 2:34 AM, no visible damage</li>
+                    <li>Action: Connect laptop, download event log and COMTRADE</li>
+                    <li>Analysis: Review fault record - identify phase A-ground fault</li>
+                    <li>Calculation: Fault location = 12.3km using impedance</li>
+                    <li>Verification: Confirm relay operated correctly per settings</li>
+                    <li>Report: Document findings, recommend line patrol</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #66bb6a; margin-bottom: 6px;">Scenario 2: Commissioning New Substation</div>
+                <ul class="skill-list">
+                    <li>Pre-commissioning: Verify all relay models and firmware</li>
+                    <li>Settings upload: Load approved protection settings</li>
+                    <li>Primary injection: Test CT circuits with actual current</li>
+                    <li>Secondary injection: Verify protection pickup and timing</li>
+                    <li>Communication test: Verify SCADA polling and alarms</li>
+                    <li>Documentation: As-built drawings, test reports, settings</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #66bb6a; margin-bottom: 6px;">Scenario 3: Misoperation Analysis</div>
+                <ul class="skill-list">
+                    <li>Issue: Relay tripped during normal load conditions</li>
+                    <li>Investigation: Check settings vs actual load current</li>
+                    <li>Discovery: CT ratio incorrect in relay (400/5 vs 800/5)</li>
+                    <li>Impact: Relay saw 2x actual current, false trip</li>
+                    <li>Resolution: Correct CT ratio, verify with load test</li>
+                    <li>Prevention: Implement peer review for setting changes</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #66bb6a; margin-bottom: 6px;">Scenario 4: Communication Troubleshooting</div>
+                <ul class="skill-list">
+                    <li>Problem: SCADA shows "Communication Failed" for relay</li>
+                    <li>Step 1: Verify physical connection - cable, port, LEDs</li>
+                    <li>Step 2: Ping relay IP address from HMI/gateway</li>
+                    <li>Step 3: Check relay IP settings, subnet, gateway</li>
+                    <li>Step 4: Verify firewall rules and VLAN configuration</li>
+                    <li>Resolution: IP conflict found, assign new IP address</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #66bb6a; margin-bottom: 6px;">Scenario 5: Firmware Upgrade Project</div>
+                <ul class="skill-list">
+                    <li>Planning: Review release notes, identify bug fixes/features</li>
+                    <li>Testing: Upgrade pilot relay in lab, verify functionality</li>
+                    <li>Backup: Download all settings from field relays</li>
+                    <li>Execution: Schedule outage, upgrade during maintenance</li>
+                    <li>Verification: Restore settings, test protection functions</li>
+                    <li>Rollout: Document lessons learned, plan remaining sites</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #66bb6a; margin-bottom: 6px;">Scenario 6: Settings Modification Request</div>
+                <ul class="skill-list">
+                    <li>Request: Operations wants to raise 51 pickup due to load growth</li>
+                    <li>Analysis: Review coordination study, check downstream devices</li>
+                    <li>Coordination: Verify new setting maintains selectivity</li>
+                    <li>Approval: Submit MOC (Management of Change) form</li>
+                    <li>Implementation: Update settings during scheduled outage</li>
+                    <li>Documentation: Update SLD, settings database, training</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">🔨 Tools & Equipment</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffa726; margin-bottom: 6px;">Required Cables & Adapters</div>
+                <ul class="skill-list">
+                    <li>DB9 serial cable (RS232) - straight-through, not null modem</li>
+                    <li>USB to RS232 adapter (FTDI chipset recommended)</li>
+                    <li>RJ45 Ethernet cable (Cat5e or better, straight-through)</li>
+                    <li>USB-C to Ethernet adapter for modern laptops</li>
+                    <li>Schneider: RJ45 to DB9 adapter for MiCOM relays</li>
+                    <li>ABB: Optical fiber cable for some REF series</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffa726; margin-bottom: 6px;">Relay Test Sets</div>
+                <ul class="skill-list">
+                    <li>OMICRON CMC 356/356+ - Industry standard, 6 current/4 voltage</li>
+                    <li>Megger SMRT series - Portable, cost-effective option</li>
+                    <li>Doble F6150 - High-power testing capabilities</li>
+                    <li>ISA/Manta - Budget-friendly for basic testing</li>
+                    <li>Features needed: Multi-phase, GPS sync, COMTRADE playback</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffa726; margin-bottom: 6px;">Laptop Configuration</div>
+                <ul class="skill-list">
+                    <li>OS: Windows 10/11 Pro (64-bit recommended)</li>
+                    <li>RAM: Minimum 8GB, 16GB for multiple VMs</li>
+                    <li>Storage: 256GB SSD minimum (software + databases)</li>
+                    <li>Ports: Multiple USB (for dongles), Ethernet preferred</li>
+                    <li>Software: All vendor tools, Wireshark, PuTTY, COMTRADE viewer</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffa726; margin-bottom: 6px;">Software Installation</div>
+                <ul class="skill-list">
+                    <li>Download from vendor portal (requires account/license)</li>
+                    <li>Install as Administrator for driver installation</li>
+                    <li>USB dongles: Install drivers before connecting dongle</li>
+                    <li>Firewall: Allow software through Windows Firewall</li>
+                    <li>Updates: Check for latest patches and service packs</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ffa726; margin-bottom: 6px;">License Management</div>
+                <ul class="skill-list">
+                    <li>Node-locked: Tied to specific PC hardware ID</li>
+                    <li>Dongle: USB hardware key (can move between PCs)</li>
+                    <li>Floating: Network license server for multiple users</li>
+                    <li>Trial: Time-limited evaluation versions (30-60 days)</li>
+                    <li>Backup dongles and keep license certificates secure</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">📋 Quick Reference</div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ab47bc; margin-bottom: 6px;">Common ANSI Codes Cheat Sheet</div>
+                <ul class="skill-list">
+                    <li>21-Distance | 25-Sync Check | 27-Undervoltage | 32-Directional Power</li>
+                    <li>40-Loss of Excitation | 46-Neg Seq/Unbalance | 47-Phase Sequence</li>
+                    <li>50-Inst OC | 51-Time OC | 59-Overvoltage | 67-Dir OC</li>
+                    <li>79-Autoreclose | 81-Frequency | 87-Differential | 94-Trip</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ab47bc; margin-bottom: 6px;">Typical Settings Ranges</div>
+                <ul class="skill-list">
+                    <li>Overcurrent pickup: 105-130% of rated current</li>
+                    <li>Time dial: 0.05-1.0 (IEC), 0.5-10 (IEEE)</li>
+                    <li>Instantaneous: 8-12x pickup for feeders, 20-40x for motors</li>
+                    <li>Undervoltage: 70-90% of nominal, 1-10s delay</li>
+                    <li>Overvoltage: 110-120% of nominal, 0.5-5s delay</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ab47bc; margin-bottom: 6px;">Conversion Formulas</div>
+                <ul class="skill-list">
+                    <li>Primary to Secondary: I_sec = I_pri / CT_ratio</li>
+                    <li>Secondary to Primary: I_pri = I_sec × CT_ratio</li>
+                    <li>Relay pickup (A pri) = Relay setting × CT primary</li>
+                    <li>Line-Line to Line-Neutral: V_LN = V_LL / √3</li>
+                    <li>Distance relay: Z_relay (Ω_sec) = Z_line (Ω_pri) × (CT/VT)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ab47bc; margin-bottom: 6px;">Software Keyboard Shortcuts</div>
+                <ul class="skill-list">
+                    <li>PCM600: Ctrl+R (Read), Ctrl+W (Write), F5 (Connect)</li>
+                    <li>REYDISP: F2 (Edit), F5 (Read), F6 (Write), F9 (Compare)</li>
+                    <li>MICOM S1: Ctrl+O (Open), Ctrl+S (Save), Ctrl+U (Upload)</li>
+                    <li>General: Ctrl+F (Find), Ctrl+P (Print), Ctrl+Z (Undo)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ab47bc; margin-bottom: 6px;">Error Code Lookup</div>
+                <ul class="skill-list">
+                    <li>Communication timeout: Check cable, baud rate, protocol</li>
+                    <li>Parameter out of range: Verify min/max limits in manual</li>
+                    <li>Write protected: Check password, setting group lock</li>
+                    <li>Firmware mismatch: Update software or downgrade firmware</li>
+                    <li>License error: Verify dongle, network license server</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ab47bc; margin-bottom: 6px;">Time-Current Curve Standards</div>
+                <ul class="skill-list">
+                    <li>IEC: SI (Standard Inverse), VI (Very Inverse), EI (Extremely Inverse)</li>
+                    <li>IEEE: MI (Moderately Inverse), VI, EI, LTI (Long Time Inverse)</li>
+                    <li>US: CO-2, CO-7, CO-8, CO-9, CO-11 curves</li>
+                    <li>Definite Time: Fixed delay regardless of current magnitude</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 12px;">
+                <div style="font-size: 12px; font-weight: 600; color: #ab47bc; margin-bottom: 6px;">Default Passwords (Change Immediately!)</div>
+                <ul class="skill-list">
+                    <li>Schneider MiCOM: AAAA (or blank)</li>
+                    <li>ABB REF: No default - must be set on first login</li>
+                    <li>GE Multilin: None (or "PASS" for some models)</li>
+                    <li>Siemens: Often left blank or "PASS"</li>
+                    <li>Always check vendor documentation for specific model</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="quick-tip">
+            <strong>💡 Pro Tip:</strong> Mastering one platform deeply is more valuable than surface knowledge of all. Start with your company's primary vendor, then expand.
+        </div>
+    </div>
+    
+    <div id="compare" class="content">
+        <div class="software-card">
+            <div class="card-title">📊 Feature Comparison</div>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>REYDISP</th>
+                        <th>PCM600</th>
+                        <th>MICOM S1</th>
+                        <th>ENERVISTA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>IEC 61850</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Modern UI</td>
+                        <td>Basic</td>
+                        <td>Good</td>
+                        <td class="check">✓✓</td>
+                        <td>Good</td>
+                    </tr>
+                    <tr>
+                        <td>Multi-Vendor</td>
+                        <td class="cross">✗</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                        <td class="cross">✗</td>
+                    </tr>
+                    <tr>
+                        <td>Logic Editor</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Cloud Ready</td>
+                        <td class="cross">✗</td>
+                        <td>Limited</td>
+                        <td class="check">✓</td>
+                        <td class="cross">✗</td>
+                    </tr>
+                    <tr>
+                        <td>Version Control</td>
+                        <td>Basic</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓✓</td>
+                        <td>Basic</td>
+                    </tr>
+                    <tr>
+                        <td>Cyber Security</td>
+                        <td class="check">✓</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓✓</td>
+                        <td class="check">✓</td>
+                    </tr>
+                    <tr>
+                        <td>Learning Curve</td>
+                        <td>Moderate</td>
+                        <td>Steep</td>
+                        <td>Moderate</td>
+                        <td>Easy</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div id="tips" class="content">
+        <div class="software-card">
+            <div class="card-title">🚀 Best Practices 2026</div>
+            <ul class="skill-list">
+                <li>Always backup configurations before firmware updates</li>
+                <li>Document custom logic schemes with detailed comments</li>
+                <li>Use standardized naming conventions across projects</li>
+                <li>Verify cybersecurity certificates and encryption settings</li>
+                <li>Test GOOSE subscriptions in isolated environment first</li>
+                <li>Keep offline copies of SCL/SCD files with version tags</li>
+                <li>Utilize simulation mode before commissioning live IEDs</li>
+                <li>Regular training on new software versions and features</li>
+            </ul>
+        </div>
+        
+        <div class="quick-tip">
+            <strong>⚠️ Common Pitfall:</strong> Never configure protection settings without consulting coordination studies and single-line diagrams. Software makes changes easy but doesn't validate protection philosophy.
+        </div>
+        
+        <div class="software-card">
+            <div class="card-title">📚 Learning Path</div>
+            <div class="card-content" style="margin-top: 8px;">
+                <strong style="color: #90caf9;">Beginner:</strong> Start with vendor training modules → Basic relay settings → Simple communication setup<br><br>
+                <strong style="color: #4ecdc4;">Intermediate:</strong> Logic programming → IEC 61850 configuration → Multi-device projects<br><br>
+                <strong style="color: #ffd93d;">Advanced:</strong> Substation automation design → Custom protocol integration → System architecture
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Relay Software Guide © 2026 | Swipe tabs to navigate | Data for reference only
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Hide all content
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Set active button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
